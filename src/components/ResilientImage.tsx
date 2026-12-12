@@ -19,13 +19,13 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0F1926] via-[#1B2A3D] to-[#0D1520] text-[#E5E7EB] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#23201B] via-[#322E27] to-[#1A1814] text-[#F2EDE4] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Building2 className="w-8 h-8 text-[#B5945B] mb-2" strokeWidth={1.5} />
+        <Building2 className="w-8 h-8 text-[#D8C194] mb-2" strokeWidth={1.5} />
         <p className="font-serif text-sm font-semibold tracking-wide text-white">{fallbackTitle}</p>
-        <p className="text-xs text-slate-400 mt-1">{alt}</p>
+        <p className="text-xs text-[#C7C0B4] mt-1">{alt}</p>
       </div>
     );
   }

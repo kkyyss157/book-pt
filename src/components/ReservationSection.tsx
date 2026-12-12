@@ -213,72 +213,72 @@ export const ReservationSection: React.FC = () => {
   const receiverPhoneDigits = receiverPhoneDisplay.replace(/\D/g, '');
 
   return (
-    <section id="reservation" className="py-16 lg:py-24 bg-[#0B111A] text-white border-t border-white/10">
+    <section id="reservation" className="py-16 lg:py-24 bg-[#F2EDE4] text-[#1C1917] border-t border-[#D5CCBC]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Model House Info & Consultation Desk */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#D8C194] mb-2">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#8B6B3B] mb-2">
               VIP RESERVATION
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug text-balance">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] leading-snug text-balance">
               모델하우스 사전 방문예약 및 분양 상담
             </h2>
-            <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-300">
+            <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#44403C]">
               원활한 유니트 관람과 기다림 없는 1:1 전담 상담을 위해 방문예약제로 운영됩니다. 예약 접수 시 홍보관 상세 약도와 주차 안내 문자를 받아보실 수 있습니다.
             </p>
 
             {/* Direct Phone Call Box */}
-            <div className="mt-8 p-6 bg-[#141E2E] border border-white/10 rounded-lg">
-              <div className="text-xs font-medium text-[#D8C194] mb-1">분양 홍보관 대표번호</div>
+            <div className="mt-8 p-6 bg-[#FCFBF8] border border-[#D5CCBC] rounded-lg">
+              <div className="text-xs font-medium text-[#8B6B3B] mb-1">분양 홍보관 대표번호</div>
               <a
                 href={`tel:${PROJECT_INFO.phone}`}
-                className="inline-flex items-center gap-3 font-serif text-3xl sm:text-4xl font-bold text-white hover:text-[#D8C194] transition-colors tabular-nums"
+                className="inline-flex items-center gap-3 font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] hover:text-[#8B6B3B] transition-colors tabular-nums"
               >
-                <Phone className="w-6 h-6 text-[#D8C194]" />
+                <Phone className="w-6 h-6 text-[#8B6B3B]" />
                 <span>{PROJECT_INFO.phone}</span>
               </a>
 
-              <div className="mt-5 pt-5 border-t border-white/10 space-y-3 text-sm text-slate-300">
+              <div className="mt-5 pt-5 border-t border-[#E6DFD2] space-y-3 text-sm text-[#44403C]">
                 <div className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-[#D8C194] shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-[#8B6B3B] shrink-0 mt-0.5" />
                   <span>{PROJECT_INFO.hours}</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#D8C194] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#8B6B3B] shrink-0 mt-0.5" />
                   <span>{PROJECT_INFO.modelHouseAddress}</span>
                 </div>
               </div>
             </div>
 
             {/* 3 Numbered Pre-reservation Benefits */}
-            <div className="mt-6 space-y-3 text-sm text-slate-300">
+            <div className="mt-6 space-y-3 text-sm text-[#44403C]">
               <div className="flex items-start gap-3">
-                <span className="font-serif font-bold text-[#D8C194] tabular-nums">01.</span>
+                <span className="font-serif font-bold text-[#8B6B3B] tabular-nums">01.</span>
                 <span>대기 시간 없는 사전예약자 전용 우선 입장 및 발렛·주차 안내</span>
               </div>
               <div className="flex items-start gap-3">
-                <span className="font-serif font-bold text-[#D8C194] tabular-nums">02.</span>
+                <span className="font-serif font-bold text-[#8B6B3B] tabular-nums">02.</span>
                 <span>전용 83㎡ A1·A2·B 타입별 잔여 호실 및 조망권 비교 브리핑</span>
               </div>
               <div className="flex items-start gap-3">
-                <span className="font-serif font-bold text-[#D8C194] tabular-nums">03.</span>
-                <span>예약 접수 즉시 내 휴대폰으로 방문 일정 및 홍보관 위치 문자 안내</span>
+                <span className="font-serif font-bold text-[#8B6B3B] tabular-nums">03.</span>
+                <span>예약 접수 즉시 지정 번호({PROJECT_INFO.smsReceiverPhone})로 방문 일정 문자 전달</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Validated Reservation Form */}
-          <div className="lg:col-span-7 bg-[#141E2E] text-slate-100 rounded-lg p-6 sm:p-8 border border-white/10">
+          <div className="lg:col-span-7 bg-[#FCFBF8] text-[#1C1917] rounded-lg p-6 sm:p-8 border border-[#D5CCBC]">
             {submittedRecord ? (
               <div className="py-2">
-                <div className="flex items-start gap-3 pb-5 border-b border-white/10">
-                  <CheckCircle2 className="w-7 h-7 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 pb-5 border-b border-[#E6DFD2]">
+                  <CheckCircle2 className="w-7 h-7 text-emerald-700 shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-serif text-xl font-bold text-white">
+                    <h3 className="font-serif text-xl font-bold text-[#1C1917]">
                       방문예약 신청이 정상 접수되었습니다
                     </h3>
-                    <p className="text-sm text-slate-300 mt-1">
+                    <p className="text-sm text-[#44403C] mt-1">
                       {submittedRecord.smsConfigured && submittedRecord.adminSmsSent
                         ? `담당자 번호(${receiverPhoneDisplay})로 방문예약 SMS가 자동 발송되었습니다.`
                         : `아래 버튼을 누르면 ${receiverPhoneDisplay} 번호로 이름·전화번호·방문일자 문자를 바로 전송하실 수 있습니다.`}
@@ -286,39 +286,39 @@ export const ReservationSection: React.FC = () => {
                   </div>
                 </div>
 
-                <dl className="my-5 divide-y divide-white/10 border border-white/10 rounded-md bg-[#0F1724] text-sm">
+                <dl className="my-5 divide-y divide-[#E6DFD2] border border-[#D5CCBC] rounded-md bg-[#F4EFE6] text-sm">
                   <div className="grid grid-cols-3 px-4 py-3">
-                    <dt className="font-semibold text-slate-400">예약번호</dt>
-                    <dd className="col-span-2 font-bold text-[#D8C194] tabular-nums">
+                    <dt className="font-semibold text-[#6B6359]">예약번호</dt>
+                    <dd className="col-span-2 font-bold text-[#8B6B3B] tabular-nums">
                       {submittedRecord.id}
                     </dd>
                   </div>
                   <div className="grid grid-cols-3 px-4 py-3">
-                    <dt className="font-semibold text-slate-400">예약자 성함</dt>
-                    <dd className="col-span-2 text-white">{submittedRecord.name}</dd>
+                    <dt className="font-semibold text-[#6B6359]">예약자 성함</dt>
+                    <dd className="col-span-2 text-[#1C1917] font-medium">{submittedRecord.name}</dd>
                   </div>
                   <div className="grid grid-cols-3 px-4 py-3">
-                    <dt className="font-semibold text-slate-400">연락처</dt>
-                    <dd className="col-span-2 text-white tabular-nums">
+                    <dt className="font-semibold text-[#6B6359]">연락처</dt>
+                    <dd className="col-span-2 text-[#1C1917] tabular-nums">
                       {submittedRecord.phone}
                     </dd>
                   </div>
                   <div className="grid grid-cols-3 px-4 py-3">
-                    <dt className="font-semibold text-slate-400">방문 예정일시</dt>
-                    <dd className="col-span-2 text-white tabular-nums">
+                    <dt className="font-semibold text-[#6B6359]">방문 예정일시</dt>
+                    <dd className="col-span-2 text-[#1C1917] tabular-nums">
                       {submittedRecord.visitDate} · {submittedRecord.visitTime}
                     </dd>
                   </div>
                   <div className="grid grid-cols-3 px-4 py-3">
-                    <dt className="font-semibold text-slate-400">관심 타입</dt>
-                    <dd className="col-span-2 text-white">{submittedRecord.unitInterest}</dd>
+                    <dt className="font-semibold text-[#6B6359]">관심 타입</dt>
+                    <dd className="col-span-2 text-[#1C1917]">{submittedRecord.unitInterest}</dd>
                   </div>
                 </dl>
 
                 {/* SMS Confirmation & Mobile SMS App Action Box */}
-                <div className="mb-6 p-4 rounded-md bg-[#0D1521] border border-[#D8C194]/35">
+                <div className="mb-6 p-4 rounded-md bg-[#F4EFE6] border border-[#B5945B]/55">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#D8C194]">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#8B6B3B]">
                       <MessageSquareText className="w-4 h-4 shrink-0" />
                       <span>
                         {submittedRecord.smsConfigured && submittedRecord.adminSmsSent
@@ -329,12 +329,12 @@ export const ReservationSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopySmsText(activeSmsText)}
-                      className="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-[#D8C194] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs text-[#44403C] hover:text-[#1C1917] transition-colors cursor-pointer"
                     >
                       {copiedSms ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span className="text-emerald-400">복사됨</span>
+                          <Check className="w-3.5 h-3.5 text-emerald-700" />
+                          <span className="text-emerald-700 font-semibold">복사됨</span>
                         </>
                       ) : (
                         <>
@@ -345,22 +345,22 @@ export const ReservationSection: React.FC = () => {
                     </button>
                   </div>
 
-                  <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-300 bg-[#0B111A] p-3 rounded border border-white/10">
+                  <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#1C1917] bg-[#FCFBF8] p-3 rounded border border-[#D5CCBC]">
                     {activeSmsText}
                   </pre>
 
                   <div className="mt-3 flex flex-wrap items-center gap-2.5">
                     <a
                       href={buildSmsDeepLink(receiverPhoneDigits, activeSmsText)}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B111A] bg-[#D8C194] hover:bg-[#E4D1AA] rounded-md transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF7F2] bg-[#1E2B24] hover:bg-[#2A3B32] rounded-md transition-colors whitespace-nowrap"
                     >
-                      <MessageSquareText className="w-4 h-4" />
+                      <MessageSquareText className="w-4 h-4 text-[#D8C194]" />
                       <span>{receiverPhoneDisplay}로 방문예약 문자 보내기</span>
                     </a>
                   </div>
 
                   {!submittedRecord.smsConfigured && (
-                    <p className="mt-2.5 text-[11px] text-slate-400 leading-relaxed">
+                    <p className="mt-2.5 text-[11px] text-[#57534E] leading-relaxed">
                       ※ 예약 즉시 {receiverPhoneDisplay}로 자동 SMS 발송을 연동하려면 관리자 설정(Secrets)에 SOLAPI API 키와 발신번호 등록이 필요합니다. 미등록 상태에서도 위 버튼으로 스마트폰 문자 앱에서 즉시 전송할 수 있습니다.
                     </p>
                   )}
@@ -370,14 +370,14 @@ export const ReservationSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSubmittedRecord(null)}
-                    className="px-5 py-2.5 text-sm font-semibold text-[#0B111A] bg-[#D8C194] hover:bg-[#E4D1AA] rounded-md transition-colors cursor-pointer"
+                    className="px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] bg-[#1E2B24] hover:bg-[#2A3B32] rounded-md transition-colors cursor-pointer"
                   >
                     추가 예약 신청하기
                   </button>
                   <button
                     type="button"
                     onClick={() => handleCancelReservation(submittedRecord.id)}
-                    className="px-4 py-2.5 text-sm font-medium text-slate-300 border border-white/15 hover:bg-white/5 rounded-md transition-colors cursor-pointer"
+                    className="px-4 py-2.5 text-sm font-medium text-[#44403C] border border-[#CFC6B6] hover:bg-[#F2EDE4] rounded-md transition-colors cursor-pointer"
                   >
                     접수 내역 취소
                   </button>
@@ -385,11 +385,11 @@ export const ReservationSection: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
-                <div className="pb-5 mb-6 border-b border-white/10">
-                  <h3 className="font-serif text-xl font-bold text-white">
+                <div className="pb-5 mb-6 border-b border-[#E6DFD2]">
+                  <h3 className="font-serif text-xl font-bold text-[#1C1917]">
                     관심고객 등록 및 방문예약
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  <p className="text-xs sm:text-sm text-[#57534E] mt-1">
                     필수 항목을 입력하시면 모델하우스 우선 관람 예약과 문자 안내를 받으실 수 있습니다.
                   </p>
                 </div>
@@ -398,9 +398,9 @@ export const ReservationSection: React.FC = () => {
                   <div>
                     <label
                       htmlFor="res-name"
-                      className="block text-xs font-semibold text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold text-[#44403C] mb-1.5"
                     >
-                      성함 <span className="text-[#D8C194]">*</span>
+                      성함 <span className="text-[#8B6B3B]">*</span>
                     </label>
                     <input
                       id="res-name"
@@ -411,19 +411,19 @@ export const ReservationSection: React.FC = () => {
                         if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
                       }}
                       placeholder="예: 홍길동"
-                      className="w-full px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 bg-[#0D1521] border border-white/15 rounded-md focus:outline-none focus:border-[#D8C194]"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8C8478] bg-[#F5F1E8] border border-[#CFC6B6] rounded-md focus:outline-none focus:border-[#8B6B3B]"
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
+                      <p className="mt-1 text-xs text-rose-700">{errors.name}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="res-phone"
-                      className="block text-xs font-semibold text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold text-[#44403C] mb-1.5"
                     >
-                      연락처 (문자 수신 번호) <span className="text-[#D8C194]">*</span>
+                      연락처 (문자 수신 번호) <span className="text-[#8B6B3B]">*</span>
                     </label>
                     <input
                       id="res-phone"
@@ -435,19 +435,19 @@ export const ReservationSection: React.FC = () => {
                         if (errors.phone) setErrors((prev) => ({ ...prev, phone: '' }));
                       }}
                       placeholder="010-0000-0000"
-                      className="w-full px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 bg-[#0D1521] border border-white/15 rounded-md tabular-nums focus:outline-none focus:border-[#D8C194]"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8C8478] bg-[#F5F1E8] border border-[#CFC6B6] rounded-md tabular-nums focus:outline-none focus:border-[#8B6B3B]"
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-xs text-rose-400">{errors.phone}</p>
+                      <p className="mt-1 text-xs text-rose-700">{errors.phone}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="res-date"
-                      className="block text-xs font-semibold text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold text-[#44403C] mb-1.5"
                     >
-                      희망 방문일자 <span className="text-[#D8C194]">*</span>
+                      희망 방문일자 <span className="text-[#8B6B3B]">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -459,18 +459,18 @@ export const ReservationSection: React.FC = () => {
                           setVisitDate(e.target.value);
                           if (errors.visitDate) setErrors((prev) => ({ ...prev, visitDate: '' }));
                         }}
-                        className="w-full px-3.5 py-2.5 text-sm text-white bg-[#0D1521] border border-white/15 rounded-md tabular-nums [color-scheme:dark] focus:outline-none focus:border-[#D8C194]"
+                        className="w-full px-3.5 py-2.5 text-sm text-[#1C1917] bg-[#F5F1E8] border border-[#CFC6B6] rounded-md tabular-nums focus:outline-none focus:border-[#8B6B3B]"
                       />
                     </div>
                     {errors.visitDate && (
-                      <p className="mt-1 text-xs text-rose-400">{errors.visitDate}</p>
+                      <p className="mt-1 text-xs text-rose-700">{errors.visitDate}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="res-time"
-                      className="block text-xs font-semibold text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold text-[#44403C] mb-1.5"
                     >
                       희망 시간대
                     </label>
@@ -478,7 +478,7 @@ export const ReservationSection: React.FC = () => {
                       id="res-time"
                       value={visitTime}
                       onChange={(e) => setVisitTime(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm text-white bg-[#0D1521] border border-white/15 rounded-md tabular-nums focus:outline-none focus:border-[#D8C194]"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#1C1917] bg-[#F5F1E8] border border-[#CFC6B6] rounded-md tabular-nums focus:outline-none focus:border-[#8B6B3B]"
                     >
                       <option value="10:00 ~ 12:00">오전 10:00 ~ 12:00</option>
                       <option value="12:00 ~ 14:00">오후 12:00 ~ 14:00</option>
@@ -489,7 +489,7 @@ export const ReservationSection: React.FC = () => {
                 </div>
 
                 <div className="mt-4">
-                  <span className="block text-xs font-semibold text-slate-300 mb-2">
+                  <span className="block text-xs font-semibold text-[#44403C] mb-2">
                     관심 평형 타입
                   </span>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -507,8 +507,8 @@ export const ReservationSection: React.FC = () => {
                           onClick={() => setUnitInterest(opt)}
                           className={`px-2.5 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer ${
                             active
-                              ? 'bg-[#D8C194] text-[#0B111A] border-[#D8C194] font-semibold'
-                              : 'bg-[#0D1521] text-slate-300 border-white/15 hover:border-[#D8C194]/60'
+                              ? 'bg-[#1E2B24] text-[#FAF7F2] border-[#1E2B24] font-semibold'
+                              : 'bg-[#F5F1E8] text-[#44403C] border-[#CFC6B6] hover:border-[#8B6B3B]'
                           }`}
                         >
                           {opt.split(' (')[0]}
@@ -521,7 +521,7 @@ export const ReservationSection: React.FC = () => {
                 <div className="mt-4">
                   <label
                     htmlFor="res-memo"
-                    className="block text-xs font-semibold text-slate-300 mb-1.5"
+                    className="block text-xs font-semibold text-[#44403C] mb-1.5"
                   >
                     문의사항 (선택)
                   </label>
@@ -531,20 +531,20 @@ export const ReservationSection: React.FC = () => {
                     value={memo}
                     onChange={(e) => setMemo(e.target.value)}
                     placeholder="예: 고층 공원 조망 호실 및 분양 조건 문의"
-                    className="w-full px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 bg-[#0D1521] border border-white/15 rounded-md focus:outline-none focus:border-[#D8C194]"
+                    className="w-full px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8C8478] bg-[#F5F1E8] border border-[#CFC6B6] rounded-md focus:outline-none focus:border-[#8B6B3B]"
                   />
                 </div>
 
                 {/* SMS Consent & Privacy Consent */}
-                <div className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
+                <div className="mt-5 pt-4 border-t border-[#E6DFD2] space-y-2.5">
                   <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={smsConsent}
                       onChange={(e) => setSmsConsent(e.target.checked)}
-                      className="w-4 h-4 shrink-0 accent-[#D8C194] rounded"
+                      className="w-4 h-4 shrink-0 accent-[#1E2B24] rounded"
                     />
-                    <span className="text-xs sm:text-sm text-slate-200">
+                    <span className="text-xs sm:text-sm text-[#1C1917]">
                       휴대폰 문자로 예약 확정 및 모델하우스 위치 안내 수신
                     </span>
                   </label>
@@ -558,27 +558,27 @@ export const ReservationSection: React.FC = () => {
                           setAgreed(e.target.checked);
                           if (errors.agreed) setErrors((prev) => ({ ...prev, agreed: '' }));
                         }}
-                        className="w-4 h-4 shrink-0 accent-[#D8C194] rounded"
+                        className="w-4 h-4 shrink-0 accent-[#1E2B24] rounded"
                       />
-                      <span className="text-xs sm:text-sm text-slate-300">
+                      <span className="text-xs sm:text-sm text-[#44403C]">
                         개인정보 수집·이용 동의 (필수)
                       </span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowPrivacyModal(true)}
-                      className="text-xs text-slate-400 hover:text-[#D8C194] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="text-xs text-[#6B6359] hover:text-[#1C1917] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       전문 보기
                     </button>
                   </div>
                   {errors.agreed && (
-                    <p className="text-xs text-rose-400">{errors.agreed}</p>
+                    <p className="text-xs text-rose-700">{errors.agreed}</p>
                   )}
                 </div>
 
                 {submitError && (
-                  <p className="mt-4 p-3 rounded bg-rose-950/50 border border-rose-500/40 text-xs sm:text-sm text-rose-300">
+                  <p className="mt-4 p-3 rounded bg-rose-50 border border-rose-300 text-xs sm:text-sm text-rose-800">
                     {submitError}
                   </p>
                 )}
@@ -586,7 +586,7 @@ export const ReservationSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-6 w-full py-3.5 px-6 text-sm sm:text-base font-semibold text-[#0B111A] bg-[#D8C194] hover:bg-[#E4D1AA] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
+                  className="mt-6 w-full py-3.5 px-6 text-sm sm:text-base font-semibold text-[#FAF7F2] bg-[#1E2B24] hover:bg-[#2A3B32] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
                 >
                   {isSubmitting ? '예약 접수 및 문자 처리 중...' : '방문예약 신청 및 문자 받기'}
                 </button>
@@ -595,28 +595,28 @@ export const ReservationSection: React.FC = () => {
 
             {/* Saved Local Reservations List if any exist */}
             {savedList.length > 0 && !submittedRecord && (
-              <div className="mt-6 pt-5 border-t border-white/10">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#D8C194]" />
+              <div className="mt-6 pt-5 border-t border-[#E6DFD2]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#44403C] mb-2.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#8B6B3B]" />
                   <span>최근 접수한 방문예약 ({savedList.length}건)</span>
                 </div>
                 <div className="space-y-2">
                   {savedList.slice(0, 2).map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#0F1724] border border-white/10 rounded text-xs"
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#F4EFE6] border border-[#D5CCBC] rounded text-xs"
                     >
-                      <div className="tabular-nums text-slate-200">
-                        <span className="font-semibold text-white">{item.name}</span>
-                        <span className="mx-1.5 text-slate-600">·</span>
+                      <div className="tabular-nums text-[#44403C]">
+                        <span className="font-semibold text-[#1C1917]">{item.name}</span>
+                        <span className="mx-1.5 text-[#BDB4A4]">·</span>
                         <span>{item.visitDate} ({item.visitTime})</span>
-                        <span className="mx-1.5 text-slate-600">·</span>
-                        <span className="text-[#D8C194] font-medium">{item.unitInterest.split(' (')[0]}</span>
+                        <span className="mx-1.5 text-[#BDB4A4]">·</span>
+                        <span className="text-[#8B6B3B] font-semibold">{item.unitInterest.split(' (')[0]}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCancelReservation(item.id)}
-                        className="text-slate-400 hover:text-rose-400 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="text-[#6B6359] hover:text-rose-700 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         취소
                       </button>
@@ -632,44 +632,44 @@ export const ReservationSection: React.FC = () => {
       {/* Privacy Policy Modal */}
       {showPrivacyModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="privacy-modal-title"
         >
-          <div className="bg-[#141E2E] text-slate-100 max-w-md w-full rounded-lg border border-white/15 p-6">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <h4 id="privacy-modal-title" className="font-serif text-lg font-bold text-white">
+          <div className="bg-[#FCFBF8] text-[#1C1917] max-w-md w-full rounded-lg border border-[#D5CCBC] p-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E6DFD2]">
+              <h4 id="privacy-modal-title" className="font-serif text-lg font-bold text-[#1C1917]">
                 개인정보 수집 및 이용 안내
               </h4>
               <button
                 type="button"
                 onClick={() => setShowPrivacyModal(false)}
                 aria-label="닫기"
-                className="p-1.5 rounded hover:bg-white/10 text-slate-300 cursor-pointer"
+                className="p-1.5 rounded hover:bg-[#EAE3D5] text-[#44403C] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="py-4 text-xs sm:text-sm text-slate-300 space-y-2.5 leading-relaxed">
+            <div className="py-4 text-xs sm:text-sm text-[#44403C] space-y-2.5 leading-relaxed">
               <p>
-                <strong className="text-white">1. 수집 항목:</strong> 성함, 연락처, 희망 방문일시, 관심 타입 및 상담 문의 내용
+                <strong className="text-[#1C1917]">1. 수집 항목:</strong> 성함, 연락처, 희망 방문일시, 관심 타입 및 상담 문의 내용
               </p>
               <p>
-                <strong className="text-white">2. 수집 및 이용 목적:</strong> 북청라 푸르지오 트레시엘 모델하우스 사전 방문예약 확인, 홍보관 위치 문자 안내, 분양 조건 및 잔여 세대 상담 진행
+                <strong className="text-[#1C1917]">2. 수집 및 이용 목적:</strong> 북청라 푸르지오 트레시엘 모델하우스 사전 방문예약 확인, 홍보관 위치 문자 안내, 분양 조건 및 잔여 세대 상담 진행
               </p>
               <p>
-                <strong className="text-white">3. 보유 및 이용 기간:</strong> 분양 상담 완료 및 고객 요청에 의한 철회 시 지체 없이 파기합니다.
+                <strong className="text-[#1C1917]">3. 보유 및 이용 기간:</strong> 분양 상담 완료 및 고객 요청에 의한 철회 시 지체 없이 파기합니다.
               </p>
             </div>
-            <div className="pt-3 border-t border-white/10 flex justify-end">
+            <div className="pt-3 border-t border-[#E6DFD2] flex justify-end">
               <button
                 type="button"
                 onClick={() => {
                   setAgreed(true);
                   setShowPrivacyModal(false);
                 }}
-                className="px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B111A] bg-[#D8C194] hover:bg-[#E4D1AA] rounded-md cursor-pointer"
+                className="px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF7F2] bg-[#1E2B24] hover:bg-[#2A3B32] rounded-md cursor-pointer"
               >
                 확인 및 동의
               </button>
