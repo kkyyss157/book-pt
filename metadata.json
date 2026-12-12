@@ -1,0 +1,6 @@
+{
+  "name": "북청라 트레시엘 | 공식 분양 홍보관 및 방문예약",
+  "description": "인천 서구 경서3구역 최고 49층 1,522실 랜드마크 대단지 북청라 트레시엘의 입지환경, 평면안내, 커뮤니티 및 모델하우스 사전 방문예약 안내",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
